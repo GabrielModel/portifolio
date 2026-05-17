@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos — Gabriel Medeiros Model</title>
+  <meta name="description" content="Projetos de desenvolvimento front-end de Gabriel Medeiros Model.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="noise"></div>
+
+  <nav class="navbar">
+    <span class="nav-logo">GM<span class="accent">.</span></span>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Início</a>
+      <a href="projetos.html" class="nav-link nav-link--active">Projetos</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-drawer">
+      <p class="mobile-drawer-label">Navegação</p>
+      <a href="index.html" class="mobile-nav-link">Início <span>↗</span></a>
+      <a href="projetos.html" class="mobile-nav-link active">Projetos <span>↗</span></a>
+      <div class="mobile-drawer-footer">
+        <p>Gabriel Medeiros Model</p>
+        <p><strong>Front-End Dev</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="projects-wrapper">
+
+    <header class="projects-header">
+      <span class="projects-eyebrow">Portfólio</span>
+      <h1 class="projects-title">Meus<br><span class="accent">Projetos</span></h1>
+      <p class="projects-sub">O que já saiu do papel — código real, problemas reais.</p>
+    </header>
+
+
+    <div class="projects-top-cta">
+      <div class="cta-top-left">
+        <span class="cta-top-badge">💼 Disponível agora</span>
+        <h3>Tem um projeto em mente?</h3>
+        <p>Estou buscando estágio e aberto a freelances. Vamos construir algo juntos.</p>
+      </div>
+      <div class="cta-top-actions">
+        <a href="mailto:gabrielmedeirosmodel@gmail.com" class="cta-btn">✉&nbsp;&nbsp;Me chama</a>
+        <a href="https://wa.me/5551999332657" target="_blank" rel="noopener noreferrer" class="cta-btn-outline">WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">HTML / CSS</button>
+      <button class="filter-btn">JavaScript</button>
+      <button class="filter-btn">Python</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <div class="project-preview">
+          <img src="img/siteprint.png" alt="Preview do Projeto Concessionária">
+          <div class="project-preview-overlay"></div>
+          <span class="project-num">01</span>
+        </div>
+        <div class="project-info">
+          <h2 class="project-name">Concessionária</h2>
+          <p class="project-desc">
+            Site completo para exibição de veículos premium, com layout moderno, filtros de busca e integração com banco de dados para facilitar o processo de compra do cliente.
+          </p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/GabrielModel/PrimeiroWebSite" target="_blank" rel="noopener noreferrer" class="project-btn project-btn--ghost">
+              <img src="img/git.png" alt="GitHub"> GitHub
+            </a>
+            <a href="https://gabrielmodel.github.io/PrimeiroWebSite/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn--solid">
+              Ver Demo →
+            </a>
+          </div>
+        </div>
+      </article>
+
+       
+      <article class="project-card">
+        <div class="project-preview">
+          <img src="img/1994.png" alt="Preview do Projeto Barbearia">
+          <div class="project-preview-overlay"></div>
+          <span class="project-num">02</span>
+        </div>
+        <div class="project-info">
+          <h2 class="project-name">Barbearia</h2>
+          <p class="project-desc">
+            Site moderno para barbearia, com design responsivo, sistema de agendamento online e integração com banco de dados para gerenciar clientes e serviços.
+          </p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/GabrielModel/Barbearia" target="_blank" rel="noopener noreferrer" class="project-btn project-btn--ghost">
+              <img src="img/git.png" alt="GitHub"> GitHub
+            </a>
+            <a href="https://gabrielmodel.github.io/Barbearia/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn--solid">
+              Ver Demo →
+            </a>
+          </div>
+        </div>
+      </article>
+      
+
+    </div>
+
+
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('mobileOverlay');
+
+    function toggleMenu() {
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    btn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
